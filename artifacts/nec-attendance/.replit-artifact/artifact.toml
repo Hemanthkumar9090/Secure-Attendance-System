@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NEC Attendance Portal"
+version = "1.0.0"
+id = "artifacts/nec-attendance"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18103
+
+[services.development]
+run = "pnpm --filter @workspace/nec-attendance run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nec-attendance", "run", "build" ]
+publicDir = "artifacts/nec-attendance/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18103"
+BASE_PATH = "/"
